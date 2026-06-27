@@ -1,0 +1,81 @@
+{
+  "data_root": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336",
+  "save_dir": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/processed_datasets",
+  "source_info": {
+    "eeg_source": "preprocessed",
+    "fmri_source": "raw"
+  },
+  "task_schedule": {
+    "events_path": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/task-eegfmriNF_events.tsv",
+    "task_name": "task-eegfmriNF",
+    "first_onset_s": 2.0,
+    "block_duration_s": 20.0,
+    "total_duration_s": 400.0,
+    "num_blocks": 20
+  },
+  "fixed_sampling_rate_hz": 500.0,
+  "signal_length_samples": 2000,
+  "fmri_discard_initial_volumes": 2,
+  "subjects": {
+    "sub-xp101": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp101/eeg_pp/sub-xp101_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp101/func/sub-xp101_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp102": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp102/eeg_pp/sub-xp102_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp102/func/sub-xp102_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp103": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp103/eeg_pp/sub-xp103_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp103/func/sub-xp103_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp104": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp104/eeg_pp/sub-xp104_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp104/func/sub-xp104_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp105": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp105/eeg_pp/sub-xp105_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp105/func/sub-xp105_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp106": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp106/eeg_pp/sub-xp106_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp106/func/sub-xp106_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp107": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp107/eeg_pp/sub-xp107_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp107/func/sub-xp107_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp108": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp108/eeg_pp/sub-xp108_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp108/func/sub-xp108_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp109": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp109/eeg_pp/sub-xp109_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp109/func/sub-xp109_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    },
+    "sub-xp110": {
+      "eeg": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/derivatives/sub-xp110/eeg_pp/sub-xp110_task-eegfmriNF_eeg_pp.vhdr",
+      "fmri": "/scratch/earasteh/EEG_fMRI_denoising/Base Model/Version2/Data/ds002336/sub-xp110/func/sub-xp110_task-eegfmriNF_bold.nii.gz",
+      "eeg_source": "preprocessed",
+      "fmri_source": "raw"
+    }
+  }
+}

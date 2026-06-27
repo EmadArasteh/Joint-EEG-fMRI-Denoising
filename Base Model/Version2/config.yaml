@@ -1,0 +1,118 @@
+seed: 42
+device: auto
+run_name: "half_visible_half_masked_v1"
+# Reduced from 64 to avoid CUDA OOM on 32 GiB GPU (fMRI MAE encoder is memory-heavy)
+batch_size: 8
+epochs_number: 150
+learning_rate: 5.0e-6
+output_save_every: 50
+resume_from_best_checkpoint: false
+
+optimizer:
+  weight_decay: 1.0e-4
+  max_grad_norm: 1.0
+  pretrained_fmri_lr_scale: 0.05
+  pretrained_eeg_lr_scale: 0.5
+
+early_stopping:
+  enabled: false
+  patience: 20
+  min_delta: 5.0e-4
+
+# Subject split
+subject_id: ["sub-xp101", "sub-xp102", "sub-xp104", "sub-xp106"]
+eval_subject_id: "sub-xp103"
+
+# Where preprocessed *.pkl live (relative paths are resolved from Version2/)
+save_dir: "processed_datasets"
+
+# Source dataset root for rebuilding processed_datasets in Version2.
+# This is resolved relative to Version2/.
+data_root: "Data/ds002336"
+
+# Enforce uniform source selection to avoid mixing artifact-cleaned EEG with raw EEG
+# and preprocessed fMRI with raw fMRI on a per-subject basis.
+eeg_source: "auto_uniform"
+fmri_source: "auto_uniform"
+fmri_discard_initial_volumes: 2
+
+# Loss weights
+bandpower_sampling_rate_hz: 500.0
+bandpower_loss_weight: 1.0
+# Add a small waveform MSE term to stabilize masked-half reconstruction
+time_mse_loss_weight: 0.1
+
+masking:
+  mode: "fixed_second_half"
+  visible_fraction: 0.5
+  loss_region: "masked_only"
+
+fmri:
+  # These are still required for dataset/loader shapes.
+  channels: 1
+  height: 96
+  width: 96
+  depth: 96
+  time: 10
+
+  # Default (non-pretrained) encoder params (ignored when `pretrained_checkpoint_dir` is set)
+  patch_size: [16, 16, 16, 1]
+  embed_dim: 200
+  aggregate_patches: true
+  aggregation_method: "attention"
+  num_heads: 10
+  num_layers: 6
+  dropout: 0.1
+  use_patch_tokens: false
+
+  # Pretrained fMRI-fm MAE checkpoint (offline)
+  pretrained_checkpoint_dir: "pretrained/huggingface/fm_mae_vit_base_patch16-2.hcp"
+  pretrained_target_hw: [128, 256]
+  pretrained_num_frames: 16
+  pretrained_t_patch_size: 2
+  pretrained_patch_size: 16
+  pretrained_voxel_selection: "linspace"
+  pretrained_freeze: true
+  pretrained_freeze_epochs: 20
+  pretrained_tuning_mode: "norm_only"
+  pretrained_tunable_blocks: 0
+  pretrained_train_norm: true
+
+eeg:
+  channels: 30
+  signal_length: 2000
+  chunk_size: 100
+  fixed_sampling_rate_hz: 500.0
+
+  # Match LaBraM block weights (embed_dim=200, depth=12, heads=10)
+  embed_dim: 200
+  depth: 12
+  num_heads: 10
+  mlp_ratio: 4.0
+  drop_rate: 0.05
+  attn_drop_rate: 0.0
+  drop_path_rate: 0.0
+  # Random masking is disabled by the fixed half-visible / half-masked training path.
+  mask_ratio: 0.0
+
+  # Pretrained LaBraM init (partial; initializes Transformer blocks)
+  pretrained_labram_dir: "pretrained/huggingface/labram-pretrained"
+  pretrained_strict_shapes: true
+  pretrained_freeze_epochs: 10
+  pretrained_tuning_mode: "norm_only"
+  pretrained_tunable_blocks: 0
+  pretrained_train_norm: true
+
+decoder:
+  embed_dim: 200
+  num_heads: 10
+  num_layers: 6
+  mlp_ratio: 4.0
+  drop_rate: 0.05
+  attn_drop_rate: 0.0
+  drop_path_rate: 0.0
+  masked_weight: 0.85
+
+reconstruction:
+  chunk_size: 100
+  num_channels: 30

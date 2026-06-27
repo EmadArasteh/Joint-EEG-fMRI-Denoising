@@ -1,0 +1,13 @@
+# Core (align with Base Model/requirements.txt)
+torch>=2.1.1
+torchvision
+numpy
+scipy
+mne
+nibabel
+tqdm
+pyyaml
+matplotlib
+scikit-learn
+# For loading fmri-fm MAE and LaBraM checkpoints (model.safetensors)
+safetensors>=0.4.0
